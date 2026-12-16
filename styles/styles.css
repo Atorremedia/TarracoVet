@@ -116,10 +116,6 @@ nav {
   width: 90px;
   display: flex;
   font-weight: bold;
-  background-image: url(../img/logo2.png);
-  background-position: center center;
-  background-size: contain;
-  background-repeat: no-repeat;
   transition: all 0.3s ease;
 }
 .teldown {
@@ -317,7 +313,7 @@ a.activelang {
 .dotslist {
   width: 100px;
   padding: 0;
-  height: 20px;
+  height: 15px;
   display: flex;
   justify-content: space-around;
   align-items: center;
