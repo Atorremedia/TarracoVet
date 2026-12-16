@@ -216,7 +216,7 @@ a.activelang {
 }
 .carrousel {
   width: 100%;
-  height: 420px;
+  height: 520px;
   min-height: 50px;
   margin: 0 auto 0 auto;
   border: 1px solid rgb(146, 146, 146);
@@ -317,7 +317,7 @@ a.activelang {
 .dotslist {
   width: 100px;
   padding: 0;
-  height: 30px;
+  height: 20px;
   display: flex;
   justify-content: space-around;
   align-items: center;
