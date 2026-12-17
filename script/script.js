@@ -84,3 +84,115 @@ window.addEventListener('scroll', ()=>{
     over.addEventListener('click',()=>{
         document.getElementById("over").style.visibility = "hidden";
     })
+(function () {
+  'use strict';
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var track = document.querySelector('.carrousel .big');
+    var slides = document.querySelectorAll('.carrousel .small');
+    var dots = document.querySelectorAll('.carrousel .dot');
+    if (!track || !slides.length) return;
+
+    var index = 0;
+    var total = slides.length;
+    var AUTO_MS = 5000;
+    var RESUME_DELAY = 8000;      // pause after user interaction
+    var timer = null;
+    var resumeTimer = null;
+
+    function goTo(i, animate) {
+      // wrap around
+      index = (i + total) % total;
+      track.style.transition = animate ? 'transform 0.6s ease' : 'none';
+      track.style.transform = 'translateX(-' + (index * (100 / total)) + '%)';
+      dots.forEach(function (d, k) {
+        d.classList.toggle('active', k === index);
+      });
+    }
+
+    function next() { goTo(index + 1, true); }
+    function prev() { goTo(index - 1, true); }
+
+    function startAuto() {
+      stopAuto();
+      timer = setInterval(next, AUTO_MS);
+    }
+    function stopAuto() {
+      if (timer) { clearInterval(timer); timer = null; }
+    }
+    function pauseThenResume() {
+      stopAuto();
+      if (resumeTimer) clearTimeout(resumeTimer);
+      resumeTimer = setTimeout(startAuto, RESUME_DELAY);
+    }
+
+    /* ---- Dots ---- */
+    dots.forEach(function (dot, i) {
+      dot.addEventListener('click', function () {
+        goTo(i, true);
+        pauseThenResume();
+      });
+    });
+
+    /* ---- Touch swipe ---- */
+    var startX = 0, startY = 0, dragging = false;
+
+    track.addEventListener('touchstart', function (e) {
+      var t = e.touches[0];
+      startX = t.clientX;
+      startY = t.clientY;
+      dragging = true;
+      stopAuto();
+    }, { passive: true });
+
+    track.addEventListener('touchend', function (e) {
+      if (!dragging) return;
+      dragging = false;
+      var t = e.changedTouches[0];
+      var dx = t.clientX - startX;
+      var dy = t.clientY - startY;
+      // horizontal intent only
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+        dx < 0 ? next() : prev();
+      }
+      pauseThenResume();
+    }, { passive: true });
+
+    /* ---- Mouse drag (desktop) ---- */
+    var mouseDown = false, mouseStartX = 0;
+    track.addEventListener('mousedown', function (e) {
+      mouseDown = true;
+      mouseStartX = e.clientX;
+      stopAuto();
+      e.preventDefault();
+    });
+    document.addEventListener('mouseup', function (e) {
+      if (!mouseDown) return;
+      mouseDown = false;
+      var dx = e.clientX - mouseStartX;
+      if (Math.abs(dx) > 60) {
+        dx < 0 ? next() : prev();
+      }
+      pauseThenResume();
+    });
+
+    /* ---- Pause when tab hidden ---- */
+    document.addEventListener('visibilitychange', function () {
+      document.hidden ? stopAuto() : startAuto();
+    });
+
+    /* ---- Respect reduced motion ---- */
+    var prefersReduced = window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReduced) {
+      // no auto-advance for users who prefer reduced motion
+      dots.forEach(function (dot, i) {
+        dot.addEventListener('click', function () { goTo(i, false); });
+      });
+    } else {
+      goTo(0, false);   // initialize position
+      startAuto();
+    }
+  });
+})();
