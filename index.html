@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Tarraco Veterinària</title>
     <meta name="description" content="Tarraco Veterinària, clínica veterinària de gossos i gats. Medicina general, especialitats">
     <meta name="keywords" content="Veterinari Tarragona clínica veterinària gos gat">
@@ -13,8 +13,8 @@
 </head>
 <body>
 <header>
-    <a class="logodiv" href="index.html">
-        <div ></div>
+    <a class="logodiv" href="index.html" aria-label="Tarraco Veterinària - Inici">
+        <img src="img/logo.png" alt="Tarraco Veterinària" class="logo-img">
     </a>
     <nav>
         <div class="menu">
@@ -152,7 +152,8 @@
 </div>
 <footer>
     <div class="logofooter">
-    </div>    
+        <img src="img/logonegt.png" alt="Tarraco Veterinària" class="footer-logo-img">
+    </div>
     <div class="footer1">
         <div class="webmap">
             <h4 class="map-title">Web map</h4>
@@ -160,23 +161,29 @@
                 <li class="webelement"><a href="index.html">Inici</a></li>
                 <li class="webelement"><a href="cat/services.html">Serveis</a></li>
                 <li class="webelement"><a href="cat/healthtips.html">Consells de salut</a></li>
-                <li class="webelement"><a href="cat/experiences.html">Experiències</a></li>
-                <li class="webelement"><a href="cat/experiences.html"> Experiències</a></li>
+                <li class="webelement"><a href="cat/experiences.html">Testimonis</a></li>
+                <li class="webelement"><a href="cat/experiences.html">Qui som</a></li>
                 <li class="webelement"><a href="cat/contact.html">Contacte</a></li>
             </ul>
         </div>
         <div class="xarxes">
             <h3 class="titolxarxes">Segueix-nos a</h3>
-            <p>
-                <a href="#" class="fa fa-facebook"></a>
-                <a href="#" class="fa fa-twitter"></a>
-                <a href="#" class="fa fa-instagram"></a>
+            <p class="social-row">
+                <a href="#" class="fa fa-facebook" aria-label="Facebook"></a>
+                <a href="#" class="fa fa-twitter" aria-label="Twitter"></a>
+                <a href="#" class="fa fa-instagram" aria-label="Instagram"></a>
             </p>
         </div>
         <div class="webdev">
-            <p class = "about"><a href = url(http://augustolle.com)>Web development: August Ollé, 2022</a></p>
-            <p class = "about">Web development: August Ollé, 2022</p>
-            <p>®Tarraco Veterinària S.L.<br>C.Torres Jordi, 20 baixos<br>43005 Tarragona<br>Spain</p>
+            <p class="about">
+                Web development: <a href="http://augustolle.com" target="_blank" rel="noopener">August Ollé</a>, 2022
+            </p>
+            <address class="footer-address">
+                ®Tarraco Veterinària S.L.<br>
+                C. Torres Jordi, 20 baixos<br>
+                43005 Tarragona<br>
+                Spain
+            </address>
         </div>
     </div>
 </footer>
