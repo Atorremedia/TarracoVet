@@ -4,10 +4,12 @@ body {
   background-color: white;
   margin: 0;
   padding: 0;
-  max-width: 100%;
   overflow-y: scroll;
-  overflow-x: hidden;
   font-family: Cambria, Cochin, Georgia, Times, "Times New Roman", serif;
+}
+html, body {
+    max-width: 100%;
+    overflow-x: hidden;
 }
 
 header {
@@ -224,41 +226,51 @@ a.activelang {
   text-align: center;
   margin-top: 5px;
 }
+/* Carousel: flexible height, never wider than viewport */
 .carrousel {
-  width: 100%;
-  height: 520px;
-  min-height: 50px;
-  margin: 0 auto 0 auto;
-  border: 1px solid rgb(146, 146, 146);
-  background-color: aliceblue;
-  box-shadow: 0 0 10px black;
-  overflow: hidden;
-  display: flex;
-  flex-flow: column;
-  justify-content: flex-start;
-  align-items: center;
+    width: 100%;
+    height: 60vh;
+    min-height: 260px;
+    max-height: 520px;
+    margin: 0 auto;
+    overflow: hidden;
+    display: flex;
+    flex-flow: column;
+    justify-content: flex-start;
+    align-items: center;
 }
+
 .big {
-  height: 480px;
-  border-radius: 25px;
-  border: none;
-  background-color: aliceblue;
-  width: 300%;
-  display: flex;
-  flex-flow: row nowrap;
-  justify-content: flex-start;
-  margin-right: auto;
+    height: 100%;
+    width: 300%;
+    display: flex;
+    flex-flow: row nowrap;
+    margin-right: auto;
+    min-width: 0;              /* allow flex children to shrink */
 }
+
 .small {
-  width: 33.33%;
-  overflow: hidden;
-  height: 100%;
-  background-color: aqua;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: cover;
-  padding: 5px;
-  display: flex;
+    width: 33.3333%;
+    min-width: 0;              /* critical: prevents flex blowout */
+    flex: 0 0 33.3333%;
+    overflow: hidden;
+    height: 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    padding: 5px;
+    box-sizing: border-box;
+    display: flex;
+}
+
+/* Mobile: shorter carousel, hide overlay squares (already hidden <1000px) */
+@media (max-width: 600px) {
+    .carrousel {
+        height: 40vh;
+        min-height: 200px;
+    }
+    .dotslist { height: 20px; }
+    .dot { font-size: 45px; }
 }
 #car1 {
   flex-direction: row-reverse;
@@ -412,21 +424,42 @@ h1 {
   background-color: #2a4f70;
 }
 .cta {
-  background-color: white;
-  padding: 15px 0 15px 10vw;
-  display: flex;
-  flex-direction: row;
-  justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 15px 5vw;
 }
+
 .tagcta {
-  background-color: #9bd1e5;
-  color: #4e6c86;
-  border: 2 solid #2a4f70;
-  width: 150px;
-  height: 150px;
-  margin: 0 5vw 0 0;
-  padding: 10px;
-  text-decoration: none;
+    width: auto;
+    min-width: 150px;
+    height: auto;
+    min-height: 120px;
+    flex: 1 1 150px;
+    max-width: 260px;
+    margin: 0;
+}
+
+.trust {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 30px 5vw;
+    gap: 20px;
+}
+
+.sponsor {
+    margin: 0;
+    width: auto;
+    max-width: 105px;
+    height: auto;
+    max-height: 50px;
+}
+
+@media (max-width: 600px) {
+    .sidetab { display: none; }   /* avoid overlapping content on phones */
+    h1 { font-size: 1.5rem; margin-left: 5vw; }
+    .article-column { min-width: 0; width: 100%; font-size: 1.1rem; }
+    .content { margin: 0 auto; width: 90%; }
+    .intro { margin-left: 5vw; width: 90%; }
 }
 .tagcta h2 {
   font-size: large;
